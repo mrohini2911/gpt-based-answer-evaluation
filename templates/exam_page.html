@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ exam.title }}</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        .question{
+            margin-bottom: 25px;
+        }
+
+        textarea{
+            width: 100%;
+            padding: 10px;
+        }
+
+        button{
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        .option{
+            margin: 8px 0;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>{{ exam.title }}</h1>
+
+<h3>
+Student:
+{{ student_name }}
+</h3>
+
+<input
+type="hidden"
+id="studentName"
+value="{{ student_name }}">
+
+<br><br>
+
+<form id="examForm">
+
+{% for q in questions %}
+
+<div class="question">
+
+    <h3>
+        Q{{ loop.index }}
+        ({{ q.marks }} Marks)
+    </h3>
+
+    <p>{{ q.question_text }}</p>
+
+    {% if q.question_type == "mcq" %}
+
+        {% for key, value in q.options.items() %}
+
+            <div class="option">
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="answer_{{ q.id }}"
+                        value="{{ key }}">
+
+                    <strong>{{ key }}</strong>.
+                    {{ value }}
+
+                </label>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <textarea
+            name="answer_{{ q.id }}"
+            rows="4"
+            placeholder="Enter your answer here"></textarea>
+
+    {% endif %}
+
+</div>
+
+<hr>
+
+{% endfor %}
+
+<button type="submit">
+    Submit Exam
+</button>
+
+</form>
+
+<script>
+
+const examCode =
+"{{ exam.exam_code }}";
+
+</script>
+
+<script src="{{ url_for('static', filename='js/exam_page.js') }}"></script>
+
+</body>
+</html>
